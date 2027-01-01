@@ -1,0 +1,467 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --color-forest-950: #022C14;
+  --color-forest-900: #034620;
+  --color-forest-800: #065728;
+  --color-leaf-600: #16802C;
+  --color-leaf-500: #22A83A;
+  --color-mint-200: #C8F3A4;
+  --color-mint-100: #EAF7E2;
+  --color-canvas: #F5FAF2;
+  --color-card-border: #DCECD8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overscroll-behavior-y: contain;
+  }
+
+  html,
+  body,
+  #root {
+    font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+    background-color: #F5FAF2;
+    color: #0C2D17;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    outline-color: #16802C;
+  }
+}
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+/* Native-feeling hidden scrollbar for horizontal swipe strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth easing curves */
+:root {
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cardRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes msgIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes sunSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sunGlow {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.35));
+  }
+  50% {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.6));
+  }
+}
+
+@keyframes cloudDrift {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes rainFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+
+@keyframes bellRing {
+  0%, 88%, 100% { transform: rotate(0deg); }
+  91% { transform: rotate(12deg); }
+  94% { transform: rotate(-10deg); }
+  97% { transform: rotate(6deg); }
+}
+
+@keyframes leafSway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(4deg); }
+}
+
+.animate-sun-spin {
+  transform-origin: 32px 32px;
+  animation: sunSpinSlow 18s linear infinite;
+}
+
+.animate-sun-glow {
+  animation: sunGlow 3.2s ease-in-out infinite;
+}
+
+.animate-cloud-drift {
+  animation: cloudDrift 4.2s ease-in-out infinite;
+}
+
+.animate-rain-drop-1 {
+  animation: rainFall 1.4s ease-in infinite;
+}
+
+.animate-rain-drop-2 {
+  animation: rainFall 1.4s ease-in 0.45s infinite;
+}
+
+.animate-rain-drop-3 {
+  animation: rainFall 1.4s ease-in 0.9s infinite;
+}
+
+.animate-bell-ring {
+  transform-origin: top center;
+  animation: bellRing 4.5s ease-in-out infinite;
+}
+
+.animate-leaf-sway {
+  transform-origin: bottom center;
+  animation: leafSway 3.6s ease-in-out infinite;
+}
+
+@keyframes tabPop {
+  0% {
+    transform: scale(0.86);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes slideUpSheet {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes progressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 300ms var(--ease-spring) backwards;
+}
+
+.stagger-item {
+  opacity: 0;
+  animation: cardRise 380ms var(--ease-spring) both;
+}
+
+.stagger-1 { animation-delay: 40ms; }
+.stagger-2 { animation-delay: 90ms; }
+.stagger-3 { animation-delay: 140ms; }
+.stagger-4 { animation-delay: 190ms; }
+.stagger-5 { animation-delay: 240ms; }
+
+.animate-msg-in {
+  animation: msgIn 240ms var(--ease-soft) both;
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 280ms var(--ease-spring) both;
+}
+
+.animate-tab-pop {
+  animation: tabPop 260ms var(--ease-spring) both;
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.8s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slideUpSheet 280ms var(--ease-spring) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 200ms ease-out both;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2.4s ease-in-out infinite;
+}
+
+.progress-origin {
+  transform-origin: left center;
+  animation: progressFill 680ms var(--ease-spring) both;
+}
+
+/* Tactile card lift & press feedback */
+.card-interactive {
+  transition: transform 200ms var(--ease-soft), box-shadow 200ms var(--ease-soft), border-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -10px rgba(3, 70, 32, 0.14);
+  }
+}
+
+.card-interactive:active {
+  transform: scale(0.985);
+}
+
+/* Custom soft scrollbar matching green theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C4DEC0;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8CC085;
+}
+
+.pb-safe {
+  padding-bottom: max(0.25rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-page-enter,
+  .stagger-item,
+  .animate-msg-in,
+  .animate-drawer-in,
+  .animate-tab-pop,
+  .animate-float-slow,
+  .animate-slide-up,
+  .animate-fade-in,
+  .animate-pulse-soft,
+  .animate-sun-spin,
+  .animate-sun-glow,
+  .animate-cloud-drift,
+  .animate-rain-drop-1,
+  .animate-rain-drop-2,
+  .animate-rain-drop-3,
+  .animate-bell-ring,
+  .animate-leaf-sway,
+  .progress-origin {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .card-interactive:hover,
+  .card-interactive:active {
+    transform: none !important;
+  }
+}
+
+/* App viewport: one scroll owner, no overlapping fixed footer. */
+.app-shell {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.app-header {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: max(14px, env(safe-area-inset-left, 0px));
+  padding-right: max(14px, env(safe-area-inset-right, 0px));
+}
+.header-content { min-height: 70px; }
+.app-main { overscroll-behavior: contain; scrollbar-width: thin; }
+.mobile-bottom-nav { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.mobile-bottom-nav button:active { transform: scale(.94); }
+.chat-thread { scrollbar-width: thin; }
+.chat-composer { padding-bottom: 8px; }
+.auth-safe { padding-top: max(24px, env(safe-area-inset-top)); padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+.weather-tile {
+  background: radial-gradient(ellipse at 95% 4%, #f7fbff 0%, transparent 56%), linear-gradient(145deg,#e8f5ff,#cfe4f4);
+}
+/* A single continuous, gently deforming mascot; body and hand never separate. */
+.kisan-robot { position: relative; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; vertical-align: middle; overflow: visible; }
+.robot-rig { position: relative; display: block; width: 100%; aspect-ratio: 360 / 330; max-height: 100%; }
+.robot-rig canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; }
+
+.robot-touch { border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 15px; }
+.robot-touch:active { transform: scale(.9); }
+.typing-dots { display: flex; gap: 4px; }
+.typing-dots i { height: 6px; width: 6px; background: #16802c; border-radius: 50%; animation: typingDot 1s infinite; }
+.typing-dots i:nth-child(2) { animation-delay: .15s; }
+.typing-dots i:nth-child(3) { animation-delay: .3s; }
+.session-welcome { background: radial-gradient(circle at 50% 37%, #d9efc6, transparent 45%), linear-gradient(160deg,#f9fdf5,#e8f5db); }
+.welcome-portrait { animation: cardRise .48s var(--ease-spring) both; }
+.welcome-ring { animation: welcomeRing 2.8s ease-out infinite; }
+.hello-wave { transform-origin: 75% 75%; animation: robotWave 3s ease-in-out infinite; }
+@keyframes robotBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+@keyframes robotWave { 0%, 10%, 35%,100% { transform: rotate(0); } 17%,29% { transform: rotate(24deg); } 23% { transform: rotate(-18deg); } }
+@keyframes typingDot { 0%,100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(-4px); opacity: 1; } }
+@keyframes welcomeRing { 0%,100% { transform: scale(1); opacity:.65; } 50% { transform: scale(1.09); opacity:1; } }
+@media (max-width: 1023px) {
+  .app-main { scrollbar-width: none; }
+  .app-main::-webkit-scrollbar { display:none; }
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), select, textarea { font-size: max(16px, 1em); }
+  .app-main button { touch-action: manipulation; }
+  .app-main section, .app-main article { min-width: 0; }
+
+}
+@media (max-width: 360px) {
+  .header-content { gap: 5px; min-height: 64px; }
+  .header-content > div { gap: 5px; }
+  .header-content button[aria-label="Open navigation menu"], .header-content button[aria-label="Open profile"], .header-content button[aria-label^="Risk alerts"] { width: 40px; height:40px; }
+  .header-content button > svg { max-width: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-main > .animate-page-enter > div > section:not(.stagger-item):not(.weather-tile) { animation: cardRise 280ms var(--ease-spring) backwards; }
+  .app-main > .animate-page-enter > div > section:nth-of-type(2) { animation-delay: 45ms; }
+  .app-main > .animate-page-enter > div > section:nth-of-type(3) { animation-delay: 90ms; }
+  .app-main > .animate-page-enter > div > section:nth-of-type(4) { animation-delay: 135ms; }
+  .app-main button, .mobile-bottom-nav button { transition: background-color 160ms ease, border-color 160ms ease, transform 160ms var(--ease-spring); }
+  .app-main button:not(:disabled):active { transform: scale(.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robot-arm, .robot-rig, .splash-logo, .splash-track::after, .welcome-progress { animation: none !important; }
+}
+.splash-logo { animation: splashArrive .65s cubic-bezier(.18,.7,.2,1) both; }
+@keyframes splashArrive { from { opacity: 0; transform: translateY(12px) scale(.86); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.splash-track::after { content: ""; display: block; width: 40%; height: 100%; background: #16802c; border-radius: 999px; animation: splashLoading 1.15s ease-in-out infinite alternate; }
+@keyframes splashLoading { from { transform: translateX(0); } to { transform: translateX(150%); } }
+.welcome-progress { animation: welcomeProgress 1.8s linear both; transform-origin: left; }
+@keyframes welcomeProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Hide navigation only when viewport is actually shortened, not when focus moves between composer controls. */
+@media (max-width: 1023px) and (max-height: 500px) {
+  .app-shell:has(.chat-composer) .mobile-bottom-nav { display: none; }
+  .app-shell:has(.chat-composer) .chat-composer { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+}

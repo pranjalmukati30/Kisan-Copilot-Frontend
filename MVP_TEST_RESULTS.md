@@ -1,0 +1,10 @@
+# MVP verification — 1 January 2027
+
+- TypeScript: passed. Existing unit tests: 5/5 passed. Production Vite/PWA build: passed.
+- Targeted Chromium mobile test run: 22 passes; one chat retry click initially failed because button focus changed bottom-nav layout. Fixed layout, rebuilt, and separately retested chat send → simulated 503 → retained question → successful send retry (passed).
+- Robot: canvas image rendered and frame pixel data changed during wave, original image preserved and no detached layer. Reviewed enlarged screenshot; physical Android animation smoothness still to be confirmed.
+- Verified via mock endpoints: dashboard quick actions and stale warning; crop save and cancelled delete; blank crop form rejects submission and entered test inputs render mock result; stale weather and rain probability; stale automatic irrigation rejected and explicit test input accepted; invalid disease image blocked and valid mock screening displayed; soil test requires report units; alerts resolve/delete; PWA manifest and active worker, installability check on localhost.
+- 12 Hindi routes at 320px had no detected main-content horizontal overflow; earlier broader layout run also visited 36 route/width combinations. These checks are not physical-device performance or accessibility certification.
+- The earlier combined regression run had a test selector issue on the newly required crop sowing date, causing cascading failures; targeted retest selected the crop form itself and passed. No actual backend, live OTP, Supabase, Groq, real weather, ML prediction, external notification delivery, speech, or deployed Android install tested here.
+- Deployment configuration script tested with an example HTTPS URL in a temporary directory. Actual public deployment requires your backend URL and live end-to-end verification.
+- No new backend packages, API changes, migrations or model changes. Existing backend direct calls remain as-is; the new safeguards are in this frontend. Full Bhojpuri localization, full Farmer Mode redesign and offline/push services remain later work.

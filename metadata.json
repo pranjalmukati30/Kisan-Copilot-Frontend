@@ -1,0 +1,6 @@
+{
+  "name": "Kisan Copilot",
+  "description": "Smart AI farming assistant PWA for crop disease detection, multilingual farmer chat, weather advisories, risk alerts, and expert help.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
