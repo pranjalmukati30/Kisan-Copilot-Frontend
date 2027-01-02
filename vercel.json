@@ -5,7 +5,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://robinson-reception-navigate-seas.trycloudflare.com/api/:path*"
+      "destination": "https://linked-historic-philadelphia-democrats.trycloudflare.com/api/:path*"
     }
   ]
 }
