@@ -43,10 +43,12 @@ export const WeatherIcon: React.FC<{
   type: 'sun' | 'partly' | 'cloud' | 'rain';
   className?: string;
 }> = ({ type, className = 'w-10 h-10' }) => {
+  // One paint-server ID per instance, including repeated forecast icons.
+  const gradientId = React.useId().replace(/[^a-zA-Z0-9_-]/g, '');
   if (type === 'sun') {
     return (
       <svg viewBox="0 0 64 64" fill="none" className={`${className} animate-sun-glow`} aria-hidden="true">
-        <circle cx="32" cy="32" r="14" fill="url(#sunGrad)" />
+        <circle cx="32" cy="32" r="14" fill={`url(#${gradientId}-sun) #FFB020`} />
         <g className="animate-sun-spin">
           {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
             <line
@@ -63,7 +65,7 @@ export const WeatherIcon: React.FC<{
           ))}
         </g>
         <defs>
-          <radialGradient id="sunGrad" cx="35%" cy="30%" r="70%">
+          <radialGradient id={`${gradientId}-sun`} cx="35%" cy="30%" r="70%">
             <stop offset="0%" stopColor="#FFE56B" />
             <stop offset="100%" stopColor="#FF9E0B" />
           </radialGradient>
@@ -76,7 +78,7 @@ export const WeatherIcon: React.FC<{
     return (
       <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
         <g className="animate-sun-glow" style={{ transformOrigin: '26px 24px' }}>
-          <circle cx="26" cy="24" r="11" fill="url(#pSun)" />
+          <circle cx="26" cy="24" r="11" fill={`url(#${gradientId}-sun) #FFB020`} />
           {[0, 60, 120, 180, 240, 300].map((angle) => (
             <line
               key={angle}
@@ -94,14 +96,15 @@ export const WeatherIcon: React.FC<{
         <path
           className="animate-cloud-drift"
           d="M21 48H46C51 48 55 44 55 39C55 34.4 51.6 30.6 47.2 30.1C45.7 25.4 41.3 22 36 22C30.1 22 25.2 26.3 24.4 32C20.2 32.5 17 36.1 17 40.5C17 44.6 18.8 48 21 48Z"
-          fill="url(#cloudGrad)"
+          fill={`url(#${gradientId}-cloud) #D6E6F6`}
+          stroke="#7999B9" strokeWidth="1.5"
         />
         <defs>
-          <radialGradient id="pSun" cx="35%" cy="30%" r="70%">
+          <radialGradient id={`${gradientId}-sun`} cx="35%" cy="30%" r="70%">
             <stop offset="0%" stopColor="#FFE770" />
             <stop offset="100%" stopColor="#FFA00A" />
           </radialGradient>
-          <linearGradient id="cloudGrad" x1="20" y1="22" x2="48" y2="48">
+          <linearGradient gradientUnits="userSpaceOnUse" id={`${gradientId}-cloud`} x1="20" y1="22" x2="48" y2="48">
             <stop offset="0%" stopColor="#FFFFFF" />
             <stop offset="100%" stopColor="#DCEBFF" />
           </linearGradient>
@@ -116,13 +119,14 @@ export const WeatherIcon: React.FC<{
         <path
           className="animate-cloud-drift"
           d="M17 38H45C50 38 54 34 54 29C54 24.4 50.6 20.6 46.2 20.1C44.7 15.4 40.3 12 35 12C29.1 12 24.2 16.3 23.4 22C19.2 22.5 16 26.1 16 30.5C16 34.6 16.8 38 17 38Z"
-          fill="url(#rainCloud)"
+          fill={`url(#${gradientId}-cloud) #779ABA`}
+          stroke="#4F769D" strokeWidth="1.5"
         />
         <path className="animate-rain-drop-1" d="M23 44L20 51" stroke="#2D8CFF" strokeWidth="3.2" strokeLinecap="round" />
         <path className="animate-rain-drop-2" d="M33 44L30 51" stroke="#2D8CFF" strokeWidth="3.2" strokeLinecap="round" />
         <path className="animate-rain-drop-3" d="M43 44L40 51" stroke="#2D8CFF" strokeWidth="3.2" strokeLinecap="round" />
         <defs>
-          <linearGradient id="rainCloud" x1="18" y1="12" x2="46" y2="38">
+          <linearGradient gradientUnits="userSpaceOnUse" id={`${gradientId}-cloud`} x1="18" y1="12" x2="46" y2="38">
             <stop offset="0%" stopColor="#A6C8EB" />
             <stop offset="100%" stopColor="#5D88B8" />
           </linearGradient>
@@ -134,13 +138,15 @@ export const WeatherIcon: React.FC<{
   return (
     <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
       <path
+        className="animate-cloud-drift"
         d="M17 44H46C51 44 55 40 55 35C55 30.4 51.6 26.6 47.2 26.1C45.7 21.4 41.3 18 36 18C30.1 18 25.2 22.3 24.4 28C20.2 28.5 17 32.1 17 36.5C17 40.6 17 44 17 44Z"
-        fill="url(#cCloud)"
+        fill={`url(#${gradientId}-cloud) #A2BED6`}
+        stroke="#6486A6" strokeWidth="1.8" strokeLinejoin="round"
       />
       <defs>
-        <linearGradient id="cCloud" x1="18" y1="18" x2="48" y2="44">
-          <stop offset="0%" stopColor="#E4EFFA" />
-          <stop offset="100%" stopColor="#A7C0DB" />
+        <linearGradient gradientUnits="userSpaceOnUse" id={`${gradientId}-cloud`} x1="18" y1="18" x2="48" y2="44">
+          <stop offset="0%" stopColor="#D2E2F0" />
+          <stop offset="100%" stopColor="#769DBD" />
         </linearGradient>
       </defs>
     </svg>
